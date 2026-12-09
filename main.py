@@ -25,6 +25,7 @@ def solve(data):
         e = g.find(69)  # 'E'
         dist = [-1] * n
         dist[s] = 0
+        g[s] = 35  # mark S visited in the grid; one lookup per neighbour below
         dq = deque()
         dq.append(s)
         ans = -1
@@ -37,20 +38,24 @@ def solve(data):
                 break
             d = dist[cur] + 1
             nm = cur - 1
-            if dist[nm] < 0 and g[nm] != 35:
+            if g[nm] != 35:
                 dist[nm] = d
+                g[nm] = 35
                 ap(nm)
             nm = cur + 1
-            if dist[nm] < 0 and g[nm] != 35:
+            if g[nm] != 35:
                 dist[nm] = d
+                g[nm] = 35
                 ap(nm)
             nm = cur - w
-            if dist[nm] < 0 and g[nm] != 35:
+            if g[nm] != 35:
                 dist[nm] = d
+                g[nm] = 35
                 ap(nm)
             nm = cur + w
-            if dist[nm] < 0 and g[nm] != 35:
+            if g[nm] != 35:
                 dist[nm] = d
+                g[nm] = 35
                 ap(nm)
         out.append(str(ans))
     return "\n".join(out) + "\n"
